@@ -23,7 +23,7 @@
       --clr-topbar:      #ffffff;
       --clr-border:      #e2e8f0;
       --clr-text:        #1a202c;
-      --clr-muted:       #718096;
+      --clr-muted:       #5f6b7a;
       --clr-muted-bg:    #f8fafc;
       --clr-accent-soft: #dbeafe;
       --clr-accent-soft-border: #93c5fd;
@@ -35,7 +35,7 @@
       --s-submitted:   #60a5fa; /* blue   */
       --s-review:      #f59e0b; /* amber  */
       --s-approved:    #22c55e; /* green  */
-      --s-published:   #10b981; /* emerald */
+      --s-published:   #0f766e; /* teal – erottuu hyväksytystä */
       --s-rejected:    #ef4444; /* red    */
 
       --sidebar-w: 220px;
@@ -135,7 +135,7 @@
     .sidebar-section-label {
       font-size: 10px; font-weight: 700; letter-spacing: .08em;
       text-transform: uppercase;
-      color: #4a6080;
+      color: #94a3b8;
       padding: 20px 16px 6px;
     }
 
@@ -170,7 +170,7 @@
       margin-top: auto;
       padding: 16px;
       border-top: 1px solid rgba(255,255,255,.07);
-      font-size: 12px; color: #4a6080;
+      font-size: 12px; color: #94a3b8;
     }
 
     /* ── Overlay (mobile) ────────────────────────────── */
@@ -259,7 +259,7 @@
     .badge-review::before   { background: var(--s-review); }
     .badge-approved { background: #dcfce7; color: #15803d; }
     .badge-approved::before { background: var(--s-approved); }
-    .badge-published{ background: #d1fae5; color: #065f46; }
+    .badge-published{ background: #ccfbf1; color: #115e59; }
     .badge-published::before{ background: var(--s-published); }
     .badge-rejected { background: #fee2e2; color: #b91c1c; }
     .badge-rejected::before { background: var(--s-rejected); }
@@ -345,6 +345,9 @@
       gap: 8px;
       padding: 10px;
       align-content: start;
+      grid-auto-rows: max-content;
+      max-height: 60vh;
+      overflow-y: auto;
     }
     .kanban-empty {
       font-size: 12px;
@@ -559,7 +562,7 @@
     .raportointi-tab-btn:hover:not(.active) { color: var(--clr-text); }
     .raportti-sub-tabs {
       display: flex; gap: 8px; padding: 12px 16px 0;
-      background: var(--clr-card); border: 1px solid var(--clr-border);
+      background: var(--clr-surface); border: 1px solid var(--clr-border);
       border-bottom: none; border-radius: var(--radius) var(--radius) 0 0;
     }
     .raportti-sub-tab-btn {
@@ -573,7 +576,7 @@
     .raportti-year-select {
       padding: 6px 10px; border: 1px solid var(--clr-border);
       border-radius: 6px; font-size: 14px; cursor: pointer;
-      background: var(--clr-card); color: var(--clr-text);
+      background: var(--clr-surface); color: var(--clr-text);
     }
     #raportointiMap { height: 500px; width: 100%; }
     .rap-row-alt td { background: var(--clr-bg); }
@@ -860,7 +863,7 @@
       min-width: 22px;
       height: 22px;
       border-radius: 11px;
-      background: #3b82f6;
+      background: #2563eb;
       color: #fff;
       font-size: 11px;
       font-weight: 700;
@@ -1025,7 +1028,10 @@
       .info-grid { grid-template-columns: 1fr 1fr; }
       .role-badge { display: none; }
       #roleSelect { max-width: 110px; font-size: 12px; }
-      .app-logo span { font-size: 14px; }
+      .app-logo { min-width: 0; flex: 1 1 auto; white-space: normal; }
+      .app-logo span { font-size: 14px; line-height: 1.2; }
+      .topbar-spacer { display: none; }
+      #roleSelect { flex-shrink: 0; }
       .section-header { align-items: flex-start; }
       .month-label { min-width: 120px; }
       .hakemukset-toolbar { padding: 10px 12px; }
@@ -1100,6 +1106,54 @@
     }
     .comp-detail-row a { color: #2563eb; text-decoration: none; }
     .comp-detail-row a:hover { text-decoration: underline; }
+
+    /* ── Saavutettavuus ja yhteiset apuluokat ───────────── */
+    [hidden] { display: none !important; }
+    button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+    .link-btn {
+      background: none; border: 0; padding: 0;
+      font: inherit; font-weight: 600; color: #1d4ed8;
+      cursor: pointer; text-align: left;
+    }
+    .link-btn:hover { text-decoration: underline; }
+    .empty-state {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      padding: 20px; color: var(--clr-muted); font-size: 14px;
+    }
+    td.empty-state { display: table-cell; }
+    td.empty-state .empty-jump-btn { margin-left: 10px; }
+    button.kanban-item {
+      display: block; width: 100%;
+      text-align: left; font: inherit; color: inherit;
+    }
+    button.map-popup-item {
+      display: block; width: 100%;
+      background: none; border: 0; border-bottom: 1px solid var(--clr-border);
+      text-align: left; font: inherit; color: inherit; cursor: pointer;
+    }
+    button.map-popup-item:last-child { border-bottom: 0; }
+    button.map-popup-item:hover .pname { text-decoration: underline; }
+    .map-popup-item .pname, .map-popup-item .pdate { display: block; }
+    ol.lifecycle-steps { list-style: none; }
+    .lc-step.rejected .lc-dot { border-color: var(--s-rejected); color: #fff; background: var(--s-rejected); }
+    .lc-step.rejected .lc-label { color: #b91c1c; }
+
+    /* ── Lomakkeen validointi ─────────────────────────── */
+    .is-required::after { content: ' *'; color: #b91c1c; }
+    .req-mark { color: #b91c1c; font-weight: 700; }
+    .required-legend { margin-bottom: 2px; }
+    .form-error-summary {
+      border: 2px solid #b91c1c; border-radius: 10px;
+      background: #fef2f2; color: #7f1d1d;
+      padding: 12px 16px; font-size: 13px;
+    }
+    .form-error-summary ul { margin: 8px 0 0 18px; display: grid; gap: 4px; }
+    .form-error-summary .link-btn { color: #991b1b; font-weight: 600; }
+    .field [aria-invalid="true"] { border-color: #b91c1c; box-shadow: 0 0 0 3px rgba(185, 28, 28, .12); }
+    .choice input[aria-invalid="true"] { outline: 2px solid #b91c1c; outline-offset: 1px; }
   </style>
 </head>
 <body>
@@ -1130,31 +1184,31 @@
 <!-- ── Sidebar ───────────────────────────────────────── -->
 <nav id="sidebar" aria-label="Päänavigaatio">
   <div class="sidebar-section-label">Navigaatio</div>
-  <button type="button" class="nav-item" id="nav-etusivu" onclick="navigate('etusivu')">
+  <button type="button" class="nav-item" id="nav-etusivu" data-view="etusivu" onclick="navigate('etusivu')">
     <span class="nav-icon" aria-hidden="true">🏠</span> Etusivu
   </button>
-  <button type="button" class="nav-item" id="nav-hakemukset" onclick="navigate('hakemukset')">
+  <button type="button" class="nav-item" id="nav-hakemukset" data-view="hakemukset" onclick="navigate('hakemukset')">
     <span class="nav-icon" aria-hidden="true">📋</span> Hakemukset
   </button>
-  <button type="button" class="nav-item" id="nav-kalenteri" onclick="navigate('kalenteri')">
+  <button type="button" class="nav-item" id="nav-kalenteri" data-view="kalenteri" onclick="navigate('kalenteri')">
     <span class="nav-icon" aria-hidden="true">📅</span> Kalenteri
   </button>
-  <button type="button" class="nav-item" id="nav-lista" onclick="navigate('lista')">
+  <button type="button" class="nav-item" id="nav-lista" data-view="lista" onclick="navigate('lista')">
     <span class="nav-icon" aria-hidden="true">📄</span> Lista
   </button>
-  <button type="button" class="nav-item" id="nav-kartta" onclick="navigate('kartta')">
+  <button type="button" class="nav-item" id="nav-kartta" data-view="kartta" onclick="navigate('kartta')">
     <span class="nav-icon" aria-hidden="true">🗺️</span> Kartta
   </button>
-  <button type="button" class="nav-item" id="nav-raportointi" onclick="navigate('raportointi')">
+  <button type="button" class="nav-item" id="nav-raportointi" data-view="raportointi" onclick="navigate('raportointi')">
     <span class="nav-icon" aria-hidden="true">📊</span> Raportointi
   </button>
-  <button type="button" class="nav-item" id="nav-ohje" onclick="navigate('ohje')">
+  <button type="button" class="nav-item" id="nav-ohje" data-view="ohje" onclick="navigate('ohje')">
     <span class="nav-icon" aria-hidden="true">🧭</span> Ohje
   </button>
 
   <div class="sidebar-footer">
     Prototyyppi v1<br>
-    <span style="font-size:10px;opacity:.6;">Ei käyttäjähallintaa</span>
+    <span style="font-size:11px;">Ei käyttäjähallintaa</span>
   </div>
 </nav>
 
@@ -1189,7 +1243,7 @@
       <div style="display:grid;gap:10px">
         <div><strong>Etusivu</strong> – Yleisnäkymä prototyypistä ja navigaation sisällöstä.</div>
         <div>
-          <strong>Hakemukset</strong> *(vain työrooleille)* – Kanban-näkymä hakemusten käsittelyyn sekä haku ja suodatus
+          <strong>Hakemukset</strong> <em>(vain työrooleille)</em> – Kanban-näkymä hakemusten käsittelyyn sekä haku ja suodatus
           kilpailutason ja elinkaaren tilan mukaan.
           <ul style="margin:6px 0 0 22px;color:#374151">
             <li>Painike <strong>"+ Uusi hakemus"</strong> avaa erillisen hakemuslomakkeen mockup-sivun.</li>
@@ -1436,7 +1490,9 @@
           </div>
           <button class="btn btn-ghost" type="button" onclick="closeNewApplicationPage()">← Takaisin hakemuksiin</button>
         </div>
-        <form class="application-form" onsubmit="event.preventDefault(); submitApplicationMockup();">
+        <form class="application-form" id="applicationForm" novalidate onsubmit="event.preventDefault(); submitApplicationMockup();">
+      <p class="field-hint required-legend"><span class="req-mark" aria-hidden="true">*</span> = pakollinen tieto</p>
+      <div id="formErrorSummary" class="form-error-summary" role="alert" tabindex="-1" hidden></div>
 
       <!-- OHJEISTUS -->
       <details class="form-section">
@@ -1532,13 +1588,13 @@
           <div class="form-grid contact-fields">
             <div class="field">
               <label for="applicantOrg">Hakijan seura tai yritys</label>
-              <input id="applicantOrg" class="sized-control" style="--field-width:40ch" type="text" placeholder="esim. Frisbeegolfseura ry" />
+              <input id="applicantOrg" class="sized-control" style="--field-width:40ch" type="text" placeholder="esim. Frisbeegolfseura ry" required />
             </div>
-            <div class="field"><label for="applicantName">Hakijan nimi</label><input id="applicantName" class="sized-control" style="--field-width:40ch" type="text" /></div>
+            <div class="field"><label for="applicantName">Hakijan nimi</label><input id="applicantName" class="sized-control" style="--field-width:40ch" type="text" required /></div>
             <div class="field"><label for="applicantPdga">PDGA-numero</label>
               <p class="field-hint field-hint-compact">(Ilman # merkkiä)</p>
-            <input id="applicantPdga" class="sized-control" style="--field-width:20ch" type="text" placeholder="esim. 12345" /></div>
-            <div class="field"><label for="applicantEmail">Sähköpostiosoite</label><input id="applicantEmail" class="sized-control" style="--field-width:40ch" type="email" /></div>
+            <input id="applicantPdga" class="sized-control" style="--field-width:20ch" type="text" inputmode="numeric" pattern="[0-9]+" title="Vain numeroita, ilman #-merkkiä" placeholder="esim. 12345" /></div>
+            <div class="field"><label for="applicantEmail">Sähköpostiosoite</label><input id="applicantEmail" class="sized-control" style="--field-width:40ch" type="email" required /></div>
             <div class="field"><label for="applicantPhone">Puhelinnumero</label><input id="applicantPhone" class="sized-control" style="--field-width:40ch" type="tel" /></div>
             <div class="field"><label for="billingStreet">Laskutus – katuosoite</label><input id="billingStreet" class="sized-control" style="--field-width:40ch" type="text" /></div>
             <div class="field"><label for="billingZip">Laskutus – postinumero</label><input id="billingZip" class="sized-control" style="--field-width:10ch" type="text" /></div>
@@ -1553,12 +1609,12 @@
         <summary><span class="step-badge">2</span> Kilpailun perustiedot</summary>
         <div class="section-body">
           <div class="form-grid contact-fields">
-            <div class="field"><label for="eventName">Kilpailun nimi</label><input id="eventName" class="sized-control" style="--field-width:40ch" type="text" /></div>
+            <div class="field"><label for="eventName">Kilpailun nimi</label><input id="eventName" class="sized-control" style="--field-width:40ch" type="text" required /></div>
             <div class="field"><label for="eventOrganizer">Järjestäjä</label><input id="eventOrganizer" class="sized-control" style="--field-width:40ch" type="text" /></div>
-            <div class="field"><label for="eventCity">Paikkakunta</label><input id="eventCity" class="sized-control" style="--field-width:40ch" type="text" /></div>
-            <div class="field"><label for="eventStart">Aloituspäivämäärä</label><input id="eventStart" class="sized-control" style="--field-width:20ch" type="date" /></div>
-            <div class="field"><label for="eventEnd">Päätöspäivämäärä</label><input id="eventEnd" class="sized-control" style="--field-width:20ch" type="date" /></div>
-            <div class="field"><label for="courseName">Rata</label><input id="courseName" class="sized-control" style="--field-width:40ch" type="text" /></div>
+            <div class="field"><label for="eventCity">Paikkakunta</label><input id="eventCity" class="sized-control" style="--field-width:40ch" type="text" required /></div>
+            <div class="field"><label for="eventStart">Aloituspäivämäärä</label><input id="eventStart" class="sized-control" style="--field-width:20ch" type="date" required /></div>
+            <div class="field"><label for="eventEnd">Päätöspäivämäärä</label><input id="eventEnd" class="sized-control" style="--field-width:20ch" type="date" required /></div>
+            <div class="field"><label for="courseName">Rata</label><input id="courseName" class="sized-control" style="--field-width:40ch" type="text" required /></div>
             <div class="field"><label for="basketModels">Maalikorimallit</label><input id="basketModels" class="sized-control" style="--field-width:40ch" type="text" /></div>
             <div class="field"><label for="teeMaterials">Heittoalustan materiaalit</label><input id="teeMaterials" class="sized-control" style="--field-width:40ch" type="text" /></div>
             <div class="field"><label for="courseStreet">Rata – katuosoite</label><input id="courseStreet" class="sized-control" style="--field-width:40ch" type="text" /></div>
@@ -1595,30 +1651,29 @@
         <div class="section-body">
           <div class="form-grid">
             <h3 class="guide-h2">Kilpailunjohtaja</h3>
-            <div class="field"><label for="tdName">TD:n nimi</label><input id="tdName" type="text" /></div>
-            <div class="field"><label for="tdPdga">TD:n PDGA-numero</label><input id="tdPdga" type="number" /></div>
+            <div class="field"><label for="tdName">TD:n nimi</label><input id="tdName" type="text" required /></div>
+            <div class="field"><label for="tdPdga">TD:n PDGA-numero</label><input id="tdPdga" type="text" inputmode="numeric" pattern="[0-9]+" title="Vain numeroita, ilman #-merkkiä" /></div>
             <br>
-            <div class="field"><label for="tdEmail">TD:n sähköposti</label><input id="tdEmail" type="email" /></div>
+            <div class="field"><label for="tdEmail">TD:n sähköposti</label><input id="tdEmail" type="email" required /></div>
             <div class="field"><label for="tdPhone">TD:n puhelin</label><input id="tdPhone" type="tel" /></div>
             <br>
             <h3 class="guide-h2">Apulaiskilpailunjohtaja</h3>
             <div class="field"><label for="assistantTdName">Apu-TD:n nimi</label><input id="assistantTdName" type="text" /></div>
-            <div class="field"><label for="assistantTdPdga">Apu-TD:n PDGA-numero</label><input id="assistantTdPdga" type="number" /></div>
+            <div class="field"><label for="assistantTdPdga">Apu-TD:n PDGA-numero</label><input id="assistantTdPdga" type="text" inputmode="numeric" pattern="[0-9]+" title="Vain numeroita, ilman #-merkkiä" /></div>
             <br>
             <div class="field"><label for="assistantTdEmail">Apu-TD:n sähköposti</label><input id="assistantTdEmail" type="email" /></div>
             <div class="field"><label for="assistantTdPhone">Apu-TD:n puhelin</label><input id="assistantTdPhone" type="tel" /></div>
             <br>
             <div class="field"><label for="moreAssistants">Muut apulaiskilpailunjohtajat</label><textarea id="moreAssistants" placeholder="Nimi, PDGA-nro ja rooli – yksi per rivi" class="sized-control" style="--field-width:60ch" rows="8"></textarea></div>
           </div>
-          <div>
-            <div class="group-label">TD- ja apu-TD -kelpoisuus vahvistettu</div>
-            <p class="field-hint">Tarkista kelpoisuus <a href="https://www.pdga.com/members" target="_blank" rel="noopener">PDGA:n jäsenrekisteristä</a>.</p>
-            <br>
+          <fieldset class="choice-fieldset" aria-describedby="tdValidityHint">
+            <legend class="group-label">TD- ja apu-TD -kelpoisuus vahvistettu</legend>
+            <p class="field-hint" id="tdValidityHint">Tarkista kelpoisuus <a href="https://www.pdga.com/members" target="_blank" rel="noopener">PDGA:n jäsenrekisteristä</a>.</p>
             <div class="choice-group choice-group--single-column">
-              <label class="choice"><input type="radio" name="tdValidity" /> Kyllä</label>
-              <label class="choice"><input type="radio" name="tdValidity" /> Ei</label>
+              <label class="choice"><input type="radio" name="tdValidity" value="kylla" /> Kyllä</label>
+              <label class="choice"><input type="radio" name="tdValidity" value="ei" /> Ei</label>
             </div>
-          </div>
+          </fieldset>
         </div>
       </details>
 
@@ -1637,41 +1692,41 @@
       <details class="form-section">
         <summary><span class="step-badge">6</span>Kilpailun tyyppi, taso, muoto ja luokat</summary>
         <div class="section-body">
-          <div>
-            <div class="group-label">Kilpailun tyyppi</div>
+          <fieldset class="choice-fieldset">
+            <legend class="group-label">Kilpailun tyyppi</legend>
             <div class="choice-group">
-              <label class="choice"><input type="radio" name="eventType" /> Yksilökisa</label>
-              <label class="choice"><input type="radio" name="eventType" /> Parifrisbeegolf</label>
-              <label class="choice"><input type="radio" name="eventType" /> Joukkuefrisbeegolf</label>
+              <label class="choice"><input type="radio" name="eventType" value="yksilo" /> Yksilökisa</label>
+              <label class="choice"><input type="radio" name="eventType" value="pari" /> Parifrisbeegolf</label>
+              <label class="choice"><input type="radio" name="eventType" value="joukkue" /> Joukkuefrisbeegolf</label>
             </div>
-          </div>
+          </fieldset>
           <div>
             <fieldset class="choice-fieldset">
               <legend class="group-label">Kilpailun taso / <a href="https://www.pdga.com/rules/competition-manual/104" target="_blank" rel="noopener">PDGA tier</a></legend>
               <div class="choice-group">
-                <label class="choice"><input type="radio" name="eventTier" value="A-tier" /> A-tier</label>
+                <label class="choice"><input type="radio" name="eventTier" value="A-tier" required /> A-tier</label>
                 <label class="choice"><input type="radio" name="eventTier" value="B-tier" /> B-tier</label>
                 <label class="choice"><input type="radio" name="eventTier" value="C-tier" /> C-tier</label>
                 <label class="choice"><input type="radio" name="eventTier" value="L-tier" /> L-tier</label>
                 <label class="choice"><input type="radio" name="eventTier" value="Other" /> Other</label>
               </div>
             </fieldset>
-            <div class="field"><label for="eventTierOther">Other:</label><textarea id="eventTierOther" class="sized-control" style="--field-width:40ch" rows="8" placeholder="Jos other. Kuvaus tähän"></textarea></div>
+            <div class="field"><label for="eventTierOther">Other:</label><textarea id="eventTierOther" class="sized-control" style="--field-width:40ch" rows="8" placeholder="Jos other. Kuvaus tähän" disabled></textarea></div>
           </div>
-          <div>
-            <div class="group-label">Haettava kilpailumuoto:</div>
+          <fieldset class="choice-fieldset">
+            <legend class="group-label">Haettava kilpailumuoto</legend>
             <div class="choice-group" style="grid-template-columns:1fr">
-              <label class="choice"><input type="radio" name="appliedCompetition" /> Erilliskilpailu</label>
-              <label class="choice"><input type="radio" name="appliedCompetition" /> Junioreiden SM-karsinnat</label>
-              <label class="choice"><input type="radio" name="appliedCompetition" /> PDGA-liiga</label>
-              <label class="choice"><input type="radio" name="appliedCompetition" /> Alueellinen AM-tour</label>
-              <label class="choice"><input type="radio" name="appliedCompetition" /> Masterstour</label>
-              <label class="choice"><input type="radio" name="appliedCompetition" /> Pro-tour</label>
-              <label class="choice"><input type="radio" name="appliedCompetition" /> Amatöörien SM-karsinnat</label>
+              <label class="choice"><input type="radio" name="appliedCompetition" value="erilliskilpailu" /> Erilliskilpailu</label>
+              <label class="choice"><input type="radio" name="appliedCompetition" value="junior-sm-karsinta" /> Junioreiden SM-karsinnat</label>
+              <label class="choice"><input type="radio" name="appliedCompetition" value="pdga-liiga" /> PDGA-liiga</label>
+              <label class="choice"><input type="radio" name="appliedCompetition" value="am-tour" /> Alueellinen AM-tour</label>
+              <label class="choice"><input type="radio" name="appliedCompetition" value="masterstour" /> Masterstour</label>
+              <label class="choice"><input type="radio" name="appliedCompetition" value="pro-tour" /> Pro-tour</label>
+              <label class="choice"><input type="radio" name="appliedCompetition" value="am-sm-karsinta" /> Amatöörien SM-karsinnat</label>
             </div>
-          </div>
-          <div>
-            <div class="group-label">Luokkavalinnat</div>
+          </fieldset>
+          <fieldset class="choice-fieldset">
+            <legend class="group-label">Luokkavalinnat</legend>
             <div class="choice-group">
               <label class="choice"><input type="checkbox" /> Pro-luokat (esim. MPO, FPO)</label>
               <label class="choice"><input type="checkbox" /> Junioriluokat (esim. FJ18, MJ18)</label>
@@ -1681,7 +1736,7 @@
               <label class="choice"><input type="checkbox" /> M-luokkia vastaavat F-luokat tarjotaan</label>
               <label class="choice"><input type="checkbox" /> Kilpailussa vain nais- ja/tai junioriluokkia</label>
             </div>
-          </div>
+          </fieldset>
         </div>
       </details>
 
@@ -1689,16 +1744,19 @@
       <details class="form-section">
         <summary><span class="step-badge">7</span> Pros Playing Am</summary>
         <div class="section-body">
-          <p class="field-hint">
-            Pro-pelaaja amatööriluokassa (pros playing am)  suositellaan käytettäväksi kaikissa kilpailuissa.
+          <p class="field-hint" id="prosPlayingAmHint">
+            Pro-pelaaja amatööriluokassa (pros playing am) suositellaan käytettäväksi kaikissa kilpailuissa.
             Pros Playing Am tarkoittaa, että PDGA-pro-rekisteröityneet pelaajat voivat osallistua amatööriluokkiin ilman rahapalkintoja.
             Mikäli pros playing Am halutaan sulkea pois käytöstä, tulee se perustella erikseen alla.
             Lisätietoja: <a href="https://www.pdga.com/rules/competition-manual/200#a-200" target="_blank" rel="noopener">PDGA Competition Manual §200</a>.
           </p>
+          <fieldset class="choice-fieldset" aria-describedby="prosPlayingAmHint">
+            <legend class="group-label">Pros Playing Am</legend>
             <div class="choice-group choice-group--single-column">
-              <label class="choice"><input type="radio" name="prosPlayingAm" /> Käytössä</label>
-              <label class="choice"><input type="radio" name="prosPlayingAm" /> Ei käytössä</label>
+              <label class="choice"><input type="radio" name="prosPlayingAm" value="kaytossa" /> Käytössä</label>
+              <label class="choice"><input type="radio" name="prosPlayingAm" value="ei-kaytossa" /> Ei käytössä</label>
             </div>
+          </fieldset>
           <div class="field"><label for="prosPlayingAmReason">Perustelut, jos ei käytössä</label><textarea id="prosPlayingAmReason"></textarea></div>
         </div>
       </details>
@@ -1737,13 +1795,13 @@
       <details class="form-section">
         <summary><span class="step-badge">9</span> Kilpailun maksut ja palkinnot</summary>
         <div class="section-body">
-          <div>
-            <div class="group-label">Pelaajapaketti</div>
+          <fieldset class="choice-fieldset">
+            <legend class="group-label">Pelaajapaketti</legend>
             <div class="choice-group choice-group--single-column">
-              <label class="choice"><input type="radio" name="hasPlayerPack" /> Osallistumismaksuun kuuluu pelaajapaketti</label>
-              <label class="choice"><input type="radio" name="hasPlayerPack" /> Ei pelaajapakettia</label>
+              <label class="choice"><input type="radio" name="hasPlayerPack" value="kylla" /> Osallistumismaksuun kuuluu pelaajapaketti</label>
+              <label class="choice"><input type="radio" name="hasPlayerPack" value="ei" /> Ei pelaajapakettia</label>
             </div>
-          </div>
+          </fieldset>
           <div class="form-grid form-grid--single-column">
             <div class="field"><label for="entryFees">Osallistumismaksut (€)</label><input id="entryFees" type="text" placeholder="esim. Pro 60 €, Am 45 €" /></div>
             <div class="field"><label for="playerPackValue">Pelaajapaketin sisältö ja arvo</label><input id="playerPackValue" type="text" /></div>
@@ -1762,16 +1820,16 @@
             <div>
               <label class="choice"><input type="checkbox" /> Kilpailukeskus käytössä</label>
             </div>
-            <div class="field">
-              <div class="group-label" id="wcInfoLabel">WC / saniteettitilat</div>
+            <fieldset class="choice-fieldset field">
+              <legend class="group-label" id="wcInfoLabel">WC / saniteettitilat</legend>
               <div class="choice-group choice-group--single-column">
                 <label class="choice"><input type="radio" name="wcInfo" value="kylla" /> Kyllä</label>
                 <label class="choice"><input type="radio" name="wcInfo" value="ei" /> Ei</label>
                 <label class="choice"><input type="radio" name="wcInfo" value="muu" /> Muu</label>
               </div>
-              <label for="wcOther">Muu</label>
+              <label for="wcOther">Muu, mikä?</label>
               <input id="wcOther" type="text" aria-describedby="wcInfoLabel" disabled />
-            </div>
+            </fieldset>
             <div>
               <div class="group-label">Julkiset yhteydet ja kimppakyydit</div>
               <label class="choice"><input type="checkbox" /> Kannustetaan saapumaan julkisilla / kevyellä liikenteellä / kimppakyydeillä</label>
@@ -1799,13 +1857,13 @@
         <div class="section-body">
           <div class="field"><label for="additionalInfo">Muita lisätietoja</label><textarea id="additionalInfo"></textarea></div>
           <div class="choice-group">
-            <label class="choice"><input type="checkbox" /> Vahvistan tietojen olevan parhaani mukaan oikein.</label>
-            <label class="choice"><input type="checkbox" /> Hyväksyn PDGA-järjestelmään syötettävät pakolliset tiedot.</label>
-            <label class="choice"><input type="checkbox" /> Järjestäjällä on päätös kilpailun hakemisesta.</label>
+            <label class="choice is-required"><input type="checkbox" required /> Vahvistan tietojen olevan parhaani mukaan oikein.</label>
+            <label class="choice is-required"><input type="checkbox" required /> Hyväksyn PDGA-järjestelmään syötettävät pakolliset tiedot.</label>
+            <label class="choice is-required"><input type="checkbox" required /> Järjestäjällä on päätös kilpailun hakemisesta.</label>
           </div>
           <div class="form-grid">
-            <div class="field"><label for="signatureName">Nimi (TD tai vastuuhenkilö)</label><input id="signatureName" type="text" /></div>
-            <div class="field"><label for="signatureDate">Päiväys</label><input id="signatureDate" type="date" /></div>
+            <div class="field"><label for="signatureName">Nimi (TD tai vastuuhenkilö)</label><input id="signatureName" type="text" required /></div>
+            <div class="field"><label for="signatureDate">Päiväys</label><input id="signatureDate" type="date" required /></div>
           </div>
         </div>
       </details>
@@ -1867,16 +1925,11 @@ const STATUSES = {
   rejected:  { label: 'Hylätty',      cls: 'badge-rejected' },
 };
 
-const STATUS_COLORS = {
-  draft:     '#9ca3af',
-  submitted: '#60a5fa',
-  review:    '#f59e0b',
-  approved:  '#22c55e',
-  published: '#10b981',
-  rejected:  '#ef4444',
-};
+/* Tilavärit määritellään vain CSS:ssä (--s-* ja .badge-*). */
+const ALL_STATUSES = Object.keys(STATUSES);
 
-/* Lifecycle stages – index = 0..4 */
+/* Lifecycle stages – index = 0..4. Hylätty päättää elinkaaren
+   käsittelyvaiheeseen (ks. renderAppDetail). */
 const LC_STAGES = ['Luonnos', 'Lähetetty', 'Käsittelyssä', 'Hyväksytty', 'Julkaistu'];
 const STATUS_TO_LC = { draft:0, submitted:1, review:2, approved:3, published:4, rejected:2 };
 
@@ -1942,94 +1995,137 @@ const COMPETITIONS_CSV_RAW = `Kilpailun aloituspäivämäärä;Kilpailun päät�
 
 /* ===================================================
    CSV PARSER + STATUS ASSIGNMENT
+   ---------------------------------------------------
+   CSV:n päivämäärät ovat yhden kauden MALLI (vuosi 2026).
+   Demo rakentaa niistä kaksi kautta suhteessa kuluvaan päivään:
+   kuluva vuosi ja seuraava vuosi. Näin näkymät eivät tyhjene,
+   kun mock-datan alkuperäinen vuosi on ohi.
    =================================================== */
-const COMPARE_DATE = new Date('2026-05-14');
+const CSV_TEMPLATE_YEAR = 2026;
+const DEMO_TODAY = startOfDay(new Date());
+
+/* Tulevien kilpailujen tilat deterministisesti (id % 10):
+   luonnos, lähetetty, käsittelyssä, hyväksytty, hylätty 10 % kukin,
+   julkaistu 50 %. Menneet kilpailut ovat aina julkaistuja. */
+const FUTURE_STATUS_BY_REMAINDER = ['draft', 'submitted', 'review', 'approved', 'rejected'];
+
+function shiftIsoYear(iso, yearOffset) {
+  if (!iso) return '';
+  const [y, m, d] = iso.split('-');
+  return `${Number(y) + yearOffset}-${m}-${d}`;
+}
 
 function parseCompetitionsCSV(csv) {
   // Split into lines, trim whitespace, and filter out blank lines and
   // lines consisting only of semicolons (empty trailing rows in source CSV).
   const lines = csv.split('\n').map(l => l.trim()).filter(l => l && !/^[;]+$/.test(l));
-  const headers = lines[0].split(';').map(h => h.trim());
-  const result = [];
+  const rows = [];
   const COLS = {
     startDate: 0, endDate: 1, name: 2, tier: 3, city: 4, course: 5,
     organizer: 6, tdName: 7, tdPdga: 8, tdEmail: 9,
     email: 10, website: 11, maxPlayers: 12, holes: 13, rounds: 14
   };
+  const col = (parts, key) => parts[COLS[key]]?.trim() || '';
 
   for (let i = 1; i < lines.length; i++) {
     const parts = lines[i].split(';');
-    if (!parts[COLS.name] || !parts[COLS.startDate]) continue;
-    const id = i; // row index (1-based), used for deterministic status assignment
-    const startDate = parts[COLS.startDate].trim();
-    const eventDate = parseISODate(startDate);
-    const isPast = eventDate <= COMPARE_DATE;
-    let status;
-    if (isPast) {
-      status = 'published'; // past/held competitions are treated as published
-    } else {
-      // Deterministic future split: 10 % draft, 10 % submitted, 10 % approved, 70 % published
-      const r = id % 10;
-      if (r === 0) status = 'draft';
-      else if (r === 1) status = 'submitted';
-      else if (r === 2) status = 'approved';
-      else status = 'published';
-    }
-    result.push({
-      id,
-      name: parts[COLS.name].trim(),
-      city: parts[COLS.city].trim(),
-      date: startDate,
-      endDate: parts[COLS.endDate]?.trim() || '',
-      tier: parts[COLS.tier]?.trim() || '',
-      course: parts[COLS.course]?.trim() || '',
-      organizer: parts[COLS.organizer]?.trim() || '',
-      tdName: parts[COLS.tdName]?.trim() || '',
-      tdPdga: parts[COLS.tdPdga]?.trim() || '',
-      tdEmail: parts[COLS.tdEmail]?.trim() || '',
-      email: parts[COLS.email]?.trim() || '',
-      website: parts[COLS.website]?.trim() || '',
-      maxPlayers: parts[COLS.maxPlayers]?.trim() || '',
-      holes: parts[COLS.holes]?.trim() || '',
-      rounds: parts[COLS.rounds]?.trim() || '',
-      status,
-      participants: 0,
-      // Legacy aliases used in shared renderAppList/renderAppDetail helpers
-      sport: parts[COLS.tier]?.trim() || '',
-      contact: parts[COLS.email]?.trim() || '',
+    if (!col(parts, 'name') || !col(parts, 'startDate')) continue;
+    rows.push({
+      name: col(parts, 'name'),
+      city: col(parts, 'city'),
+      date: col(parts, 'startDate'),
+      endDate: col(parts, 'endDate'),
+      tier: col(parts, 'tier'),
+      course: col(parts, 'course'),
+      organizer: col(parts, 'organizer'),
+      tdName: col(parts, 'tdName'),
+      tdPdga: col(parts, 'tdPdga'),
+      tdEmail: col(parts, 'tdEmail'),
+      email: col(parts, 'email'),
+      website: col(parts, 'website'),
+      maxPlayers: col(parts, 'maxPlayers'),
+      holes: col(parts, 'holes'),
+      rounds: col(parts, 'rounds'),
     });
   }
+  return rows;
+}
+
+function buildDemoApplications(templateRows, today) {
+  const seasonYears = [today.getFullYear(), today.getFullYear() + 1];
+  const result = [];
+  let id = 0;
+  seasonYears.forEach(year => {
+    const offset = year - CSV_TEMPLATE_YEAR;
+    templateRows.forEach(row => {
+      id += 1;
+      const date = shiftIsoYear(row.date, offset);
+      const isPast = parseISODate(date) < today;
+      const status = isPast
+        ? 'published'
+        : (FUTURE_STATUS_BY_REMAINDER[id % 10] || 'published');
+      result.push({
+        ...row,
+        id,
+        date,
+        endDate: shiftIsoYear(row.endDate, offset),
+        // Henkilö- ja yhteystiedot korvataan paikkamerkeillä demossa
+        tdName: 'Kalle Kilpailunjohtaja',
+        tdPdga: 'XXXXXXX',
+        tdEmail: 'info@jarjestaja.fi',
+        email: 'info@jarjestaja.fi',
+        website: 'www.kilpailu.fi',
+        status,
+      });
+    });
+  });
   return result;
 }
 
-const APPLICATIONS = parseCompetitionsCSV(COMPETITIONS_CSV_RAW).map(app => ({
-  ...app,
-  tdName: 'Kalle Kilpailunjohtaja',
-  tdPdga: 'XXXXXXX',
-  tdEmail: 'info@jarjestaja.fi',
-  email: 'info@jarjestaja.fi',
-  contact: 'info@jarjestaja.fi',
-  website: 'www.kilpailu.fi',
-}));
+const APPLICATIONS = buildDemoApplications(parseCompetitionsCSV(COMPETITIONS_CSV_RAW), DEMO_TODAY);
+
+/* ===================================================
+   DATAKERROS
+   ---------------------------------------------------
+   Kaikki näkymät lukevat datan vain näiden funktioiden kautta.
+   Tuotantovaiheessa nämä korvataan API-kutsuilla (tietokanta),
+   eikä näkymiin tarvitse koskea.
+   =================================================== */
+const DataStore = {
+  /** Kaikki hakemukset/kilpailut (raakadata, ei roolisuodatusta) */
+  getAll() {
+    return APPLICATIONS;
+  },
+  /** Yksittäinen hakemus tunnisteella */
+  getById(id) {
+    return APPLICATIONS.find(a => a.id === id) || null;
+  },
+  /** Hakemukset, joiden tila kuuluu annettuun joukkoon */
+  getByStatuses(statuses) {
+    const allowed = new Set(statuses);
+    return APPLICATIONS.filter(a => allowed.has(a.status));
+  },
+};
 
 /* ===================================================
    TIER COLOURS
    =================================================== */
 const TIER_COLORS = {
-  'A-tier': '#7c3aed',
-  'B-tier': '#1d4ed8',
-  'C-tier': '#0891b2',
-  'L-tier': '#16a34a',
+  // base = palkit ja reunat, text = merkin teksti (kontrasti vähintään 4.5:1)
+  'A-tier': { base: '#7c3aed', text: '#6d28d9' },
+  'B-tier': { base: '#1d4ed8', text: '#1d4ed8' },
+  'C-tier': { base: '#0891b2', text: '#0e7490' },
+  'L-tier': { base: '#16a34a', text: '#166534' },
 };
-const DEFAULT_TIER_COLOR = '#64748b'; // slate grey for unknown/other tiers
+const DEFAULT_TIER_COLOR = { base: '#64748b', text: '#475569' }; // tuntematon/muu taso
 
 function tierColor(tier) {
   return TIER_COLORS[tier] || DEFAULT_TIER_COLOR;
 }
 
 function tierBadgeHTML(tier) {
-  const color = tierColor(tier);
-  return `<span class="tier-badge" style="background:${color}22;color:${color};border:1px solid ${color}44">${tier || '—'}</span>`;
+  const { base, text } = tierColor(tier);
+  return `<span class="tier-badge" style="background:${base}1a;color:${text};border:1px solid ${base}55">${escapeHTML(tier || '—')}</span>`;
 }
 
 
@@ -2086,44 +2182,117 @@ let raportointiExpandedYear = null;
 const raportointiBreakdowns = { vuosi: {}, kuukausi: {} };
 
 /* ===================================================
+   ROOLIT JA OIKEUDET
+   ---------------------------------------------------
+   Kaikki roolikohtaiset näkymät ja toiminnot määritellään
+   tässä yhdessä paikassa. Tuotannossa sama rakenne siirtyy
+   tietokannan rooli- ja oikeustauluiksi, ja oikeudet tarkistetaan
+   palvelimella. Selaimessa tehty piilotus ei ole tietoturvaa.
+
+   views          – näkymät, jotka roolille näytetään ja joihin voi siirtyä
+   kanbanStatuses – hakemusten tilat, jotka näkyvät Hakemukset-näkymässä
+   publicStatuses – tilat, jotka näkyvät Kalenterissa, Listassa ja Kartassa
+   reportStatuses – tilat, jotka lasketaan mukaan raportteihin
+   actions        – sallitut toiminnot (create, edit, changeStatus, comment)
+   =================================================== */
+const PUBLIC_VIEWS = ['etusivu', 'kalenteri', 'lista', 'kartta', 'raportointi', 'ohje'];
+const WORK_VIEWS   = ['etusivu', 'hakemukset', 'uusi-hakemus', 'kalenteri', 'lista', 'kartta', 'raportointi', 'ohje'];
+
+const ROLE_PERMISSIONS = {
+  admin: {
+    label: 'Admin',
+    views: WORK_VIEWS,
+    kanbanStatuses: ALL_STATUSES,
+    publicStatuses: ['approved', 'published'],
+    reportStatuses: ALL_STATUSES,
+    actions: ['create', 'edit', 'changeStatus', 'comment'],
+  },
+  liitto: {
+    label: 'Liitto',
+    views: WORK_VIEWS,
+    kanbanStatuses: ALL_STATUSES,
+    publicStatuses: ['approved', 'published'],
+    reportStatuses: ALL_STATUSES,
+    actions: ['create', 'edit', 'changeStatus', 'comment'],
+  },
+  kilpailunjohtaja: {
+    label: 'Kilpailunjohtaja',
+    views: WORK_VIEWS,
+    kanbanStatuses: ALL_STATUSES,
+    publicStatuses: ['approved', 'published'],
+    reportStatuses: ALL_STATUSES,
+    actions: ['create', 'edit', 'changeStatus', 'comment'],
+  },
+  kilpailija: {
+    label: 'Kilpailija',
+    views: PUBLIC_VIEWS,
+    kanbanStatuses: [],
+    publicStatuses: ['published'],
+    reportStatuses: ['published'],
+    actions: [],
+  },
+  yleiso: {
+    label: 'Yleisö',
+    views: PUBLIC_VIEWS,
+    kanbanStatuses: [],
+    publicStatuses: ['published'],
+    reportStatuses: ['published'],
+    actions: [],
+  },
+};
+
+/* Raporttiluettelo. Jokaiselle raportille määritellään roolit, jotka
+   saavat ajaa sen. Raporttikohtaiset näkyvyydet tarkennetaan myöhemmin. */
+const ALL_ROLES = Object.keys(ROLE_PERMISSIONS);
+const REPORTS = [
+  { id: 'vuosi',    label: 'Kilpailut vuosittain',     tab: 'lista',  roles: ALL_ROLES },
+  { id: 'kuukausi', label: 'Kilpailut kuukausittain',  tab: 'lista',  roles: ALL_ROLES },
+  { id: 'kartta',   label: 'Kilpailut kartalla',       tab: 'kartta', roles: ALL_ROLES },
+];
+
+function permissions(role = currentRole) {
+  return ROLE_PERMISSIONS[role] || ROLE_PERMISSIONS.yleiso;
+}
+function canView(viewId, role = currentRole) {
+  return permissions(role).views.includes(viewId);
+}
+function can(action, role = currentRole) {
+  return permissions(role).actions.includes(action);
+}
+function canRunReport(reportId, role = currentRole) {
+  const report = REPORTS.find(r => r.id === reportId);
+  return Boolean(report && report.roles.includes(role));
+}
+
+/* ===================================================
    STATE
    =================================================== */
 let currentRole    = 'admin';
 let currentView    = 'etusivu';
 let selectedAppId  = null;
-let filteredApps   = [...APPLICATIONS];
+let filteredApps   = [];
 let appSearchQuery = '';
 let selectedTierFilter = 'all';
 let mapTierFilter = 'all';
-const HAKEMUS_STAGES = ['draft', 'submitted', 'review', 'approved', 'published', 'rejected']
+const HAKEMUS_STAGES = ALL_STATUSES
   .map((key) => ({ key, label: STATUSES[key]?.label || key }));
 let selectedStatusFilters = new Set(HAKEMUS_STAGES.map((stage) => stage.key));
 let monthFilterMode = 'month';
-let selectedMonth = startOfMonth(new Date());
+let selectedMonth = startOfMonth(DEMO_TODAY);
 
-/* ===================================================
-   ROLE LOGIC
-   =================================================== */
-const WORK_ROLES   = ['admin', 'liitto', 'kilpailunjohtaja'];
-const PUBLIC_ROLES = ['kilpailija', 'yleiso'];
 const UI_LOCALE = 'fi';
 
-function isWorkRole(role) { return WORK_ROLES.includes(role); }
-
 function applyRole(role) {
-  currentRole = role;
-  const names = {
-    admin: 'Admin', liitto: 'Liitto', kilpailunjohtaja: 'Kilpailunjohtaja',
-    kilpailija: 'Kilpailija', yleiso: 'Yleisö'
-  };
-  document.getElementById('roleBadge').textContent = names[role] || role;
+  currentRole = ROLE_PERMISSIONS[role] ? role : 'yleiso';
+  document.getElementById('roleBadge').textContent = permissions().label;
 
-  const hakNavItem = document.getElementById('nav-hakemukset');
-  if (isWorkRole(role)) {
-    hakNavItem.style.display = 'flex';
-  } else {
-    hakNavItem.style.display = 'none';
-  }
+  document.querySelectorAll('.nav-item[data-view]').forEach(item => {
+    item.hidden = !canView(item.dataset.view);
+  });
+  document.getElementById('newApplicationBtn').hidden = !can('create');
+  applyReportPermissions();
+  selectedAppId = null;
+  renderAppDetail(null);
   navigate('etusivu');
 }
 
@@ -2146,17 +2315,28 @@ const VIEW_NAV_ITEMS = {
 };
 
 function navigate(viewId) {
+  if (!canView(viewId)) {
+    if (viewId !== 'etusivu') showToast('Roolillasi ei ole pääsyä tähän näkymään.');
+    viewId = 'etusivu';
+  }
   currentView = viewId;
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => {
+    n.classList.remove('active');
+    n.removeAttribute('aria-current');
+  });
 
   const view = document.getElementById('view-' + viewId);
   const navEl = document.getElementById('nav-' + (VIEW_NAV_ITEMS[viewId] || viewId));
   if (view) view.classList.add('active');
-  if (navEl) navEl.classList.add('active');
+  if (navEl) {
+    navEl.classList.add('active');
+    navEl.setAttribute('aria-current', 'page');
+  }
 
   document.getElementById('topbarTitle').textContent = VIEW_TITLES[viewId] || '';
 
+  if (viewId === 'hakemukset') renderAppList();
   if (viewId === 'uusi-hakemus') prepareNewApplicationForm();
   if (viewId === 'kalenteri') renderCalendar();
   if (viewId === 'lista')     renderList();
@@ -2173,9 +2353,18 @@ function startOfMonth(date) {
   return new Date(date.getFullYear(), date.getMonth(), 1);
 }
 
+function startOfDay(date) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+}
+
 function parseISODate(iso) {
   const [year, month, day] = iso.split('-').map(Number);
   return new Date(year, month - 1, day);
+}
+
+function toLocalISODate(date) {
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
 function isSameMonth(date, monthDate) {
@@ -2194,54 +2383,76 @@ function updateMonthFilterLabels() {
   });
 }
 
-function getFilteredPublicApps() {
-  const now = new Date();
-  now.setHours(0, 0, 0, 0);
+/** Kalenterin, Listan ja Kartan kilpailut roolin oikeuksien mukaan (ilman aikasuodatusta) */
+function getRolePublicApps() {
+  return DataStore.getByStatuses(permissions().publicStatuses);
+}
 
-  const baseApps = isWorkRole(currentRole) ? APPLICATIONS : publicApps();
-  return baseApps
+function getFilteredPublicApps() {
+  return getRolePublicApps()
     .filter(a => {
       const date = parseISODate(a.date);
-      if (monthFilterMode === 'future') return date >= now;
+      if (monthFilterMode === 'future') return date >= DEMO_TODAY;
       return isSameMonth(date, selectedMonth);
     })
     .sort((a, b) => parseISODate(a.date) - parseISODate(b.date));
 }
 
-function shiftSelectedMonth(offset) {
-  selectedMonth = new Date(selectedMonth.getFullYear(), selectedMonth.getMonth() + offset, 1);
-  monthFilterMode = 'month';
+/** Seuraava kuukausi valitun jälkeen, jossa on roolille näkyviä kilpailuja */
+function findNextMonthWithCompetitions() {
+  const after = new Date(selectedMonth.getFullYear(), selectedMonth.getMonth() + 1, 1);
+  const next = getRolePublicApps()
+    .map(a => parseISODate(a.date))
+    .filter(d => d >= after)
+    .sort((a, b) => a - b)[0];
+  return next ? startOfMonth(next) : null;
+}
+
+/** Tyhjän tilan viesti ja painike seuraavaan kuukauteen, jossa on kilpailuja */
+function emptyFilterMessageHTML() {
+  const next = monthFilterMode === 'month' ? findNextMonthWithCompetitions() : null;
+  const label = next ? next.toLocaleDateString('fi-FI', { month: 'long', year: 'numeric' }) : '';
+  return `<span>Ei kilpailuja valitulla suodatuksella.</span>${next
+    ? ` <button type="button" class="btn btn-ghost empty-jump-btn" onclick="jumpToMonth(${next.getFullYear()}, ${next.getMonth()})">Siirry: ${escapeHTML(label)} →</button>`
+    : ''}`;
+}
+
+function rerenderPublicViews() {
   updateMonthFilterLabels();
   renderCalendar();
   renderList();
   renderMap();
+}
+
+function jumpToMonth(year, month) {
+  selectedMonth = new Date(year, month, 1);
+  monthFilterMode = 'month';
+  rerenderPublicViews();
+}
+
+function shiftSelectedMonth(offset) {
+  selectedMonth = new Date(selectedMonth.getFullYear(), selectedMonth.getMonth() + offset, 1);
+  monthFilterMode = 'month';
+  rerenderPublicViews();
 }
 
 function showAllUpcoming() {
   monthFilterMode = 'future';
-  updateMonthFilterLabels();
-  renderCalendar();
-  renderList();
-  renderMap();
+  rerenderPublicViews();
 }
 
 function setCurrentMonthFilter() {
-  selectedMonth = startOfMonth(new Date());
+  selectedMonth = startOfMonth(DEMO_TODAY);
   monthFilterMode = 'month';
-  updateMonthFilterLabels();
-  renderCalendar();
-  renderList();
-  renderMap();
+  rerenderPublicViews();
 }
 
 /* ===================================================
    HAKEMUKSET VIEW
    =================================================== */
-function publicApps() {
-  return APPLICATIONS.filter(a => a.status === 'published');
-}
+/** Hakemukset-näkymän (kanban) hakemukset roolin oikeuksien mukaan */
 function visibleApps() {
-  return isWorkRole(currentRole) ? APPLICATIONS : publicApps();
+  return DataStore.getByStatuses(permissions().kanbanStatuses);
 }
 
 function filterApps(query) {
@@ -2273,39 +2484,29 @@ function setStatusFilter(statusKey) {
   renderAppList();
 }
 
-function getTierFilterOptions() {
-  return [...new Set(visibleApps().map(a => a.tier).filter(Boolean))]
+function getTierOptions(apps) {
+  return [...new Set(apps.map(a => a.tier).filter(Boolean))]
     .sort((a, b) => a.localeCompare(b, UI_LOCALE, { sensitivity: 'base' }));
 }
 
+/** Yhteinen tasosuodatinpainikkeiden renderöinti. Palauttaa voimassa olevan valinnan. */
+function renderTierFilterButtons(filtersEl, tiers, selected) {
+  if (!filtersEl) return selected;
+  const current = selected !== 'all' && !tiers.includes(selected) ? 'all' : selected;
+  const button = (value, label) =>
+    `<button type="button" class="btn btn-ghost filter-btn ${current === value ? 'active' : ''}" data-tier="${escapeHTML(value)}" aria-pressed="${current === value}">${escapeHTML(label)}</button>`;
+  filtersEl.innerHTML = [button('all', 'Kaikki tasot'), ...tiers.map(t => button(t, t))].join('');
+  return current;
+}
+
 function renderTierFilters() {
-  const filtersEl = document.getElementById('appTierFilters');
-  if (!filtersEl) return;
-  const tiers = getTierFilterOptions();
-  if (selectedTierFilter !== 'all' && !tiers.includes(selectedTierFilter)) {
-    selectedTierFilter = 'all';
-  }
-  filtersEl.innerHTML = [
-    `<button type="button" class="btn btn-ghost filter-btn ${selectedTierFilter === 'all' ? 'active' : ''}" data-tier="all">Kaikki tasot</button>`,
-    ...tiers.map(tier =>
-      `<button type="button" class="btn btn-ghost filter-btn ${selectedTierFilter === tier ? 'active' : ''}" data-tier="${escapeHTML(tier)}">${escapeHTML(tier)}</button>`
-    )
-  ].join('');
+  selectedTierFilter = renderTierFilterButtons(
+    document.getElementById('appTierFilters'), getTierOptions(visibleApps()), selectedTierFilter);
 }
 
 function renderMapTierFilters() {
-  const filtersEl = document.getElementById('mapTierFilters');
-  if (!filtersEl) return;
-  const tiers = getTierFilterOptions();
-  if (mapTierFilter !== 'all' && !tiers.includes(mapTierFilter)) {
-    mapTierFilter = 'all';
-  }
-  filtersEl.innerHTML = [
-    `<button type="button" class="btn btn-ghost filter-btn ${mapTierFilter === 'all' ? 'active' : ''}" data-tier="all">Kaikki tasot</button>`,
-    ...tiers.map(tier =>
-      `<button type="button" class="btn btn-ghost filter-btn ${mapTierFilter === tier ? 'active' : ''}" data-tier="${escapeHTML(tier)}">${escapeHTML(tier)}</button>`
-    )
-  ].join('');
+  mapTierFilter = renderTierFilterButtons(
+    document.getElementById('mapTierFilters'), getTierOptions(getRolePublicApps()), mapTierFilter);
 }
 
 function setMapTierFilter(tier) {
@@ -2338,9 +2539,7 @@ function getFilteredHakemusApps() {
       (a.tier || '').toLowerCase().includes(appSearchQuery) ||
       (a.course || '').toLowerCase().includes(appSearchQuery)
     )
-    .map(a => ({ app: a, sortTime: Date.parse(a.date) }))
-    .sort((a, b) => a.sortTime - b.sortTime)
-    .map(item => item.app);
+    .sort((a, b) => parseISODate(a.date) - parseISODate(b.date));
 }
 
 function renderKanbanColumn(stage, stageApps) {
@@ -2355,7 +2554,7 @@ function renderKanbanColumn(stage, stageApps) {
           const appId = Number(a.id);
           if (!Number.isFinite(appId)) return '';
           return `
-          <article class="kanban-item js-app-card ${appId === selectedAppId ? 'selected' : ''}" data-app-id="${appId}">
+          <button type="button" class="kanban-item js-app-card ${appId === selectedAppId ? 'selected' : ''}" data-app-id="${appId}" aria-pressed="${appId === selectedAppId}">
             <div class="app-item-top">
               <span class="app-item-name">${escapeHTML(a.name)}</span>
               ${badgeHTML(a.status)}
@@ -2365,7 +2564,7 @@ function renderKanbanColumn(stage, stageApps) {
               <span>📅 ${formatDate(a.date)}</span>
               <span>${tierBadgeHTML(a.tier)}</span>
             </div>
-          </article>
+          </button>
         `;
         }).join('') : '<div class="kanban-empty">Ei hakemuksia</div>'}
       </div>
@@ -2398,9 +2597,12 @@ function renderAppList() {
 
 function selectApp(id) {
   selectedAppId = id;
-  const app = APPLICATIONS.find(a => a.id === id);
+  const app = DataStore.getById(id);
   renderAppList();
   renderAppDetail(app);
+  // Säilytä kohdistus valitussa kortissa ja tuo tietopaneeli näkyviin
+  document.querySelector(`.js-app-card[data-app-id="${id}"]`)?.focus({ preventScroll: true });
+  document.getElementById('appDetail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 function renderAppDetail(app) {
@@ -2408,14 +2610,22 @@ function renderAppDetail(app) {
   if (!app) { panel.innerHTML = '<div class="detail-empty"><span class="empty-icon">📋</span><p>Valitse hakemus</p></div>'; return; }
 
   const lcIdx = STATUS_TO_LC[app.status] ?? 0;
+  const isRejected = app.status === 'rejected';
 
   const stepsHTML = LC_STAGES.map((s, i) => {
     let cls = 'future';
     if (i < lcIdx) cls = 'done';
-    else if (i === lcIdx) cls = 'current';
-    const dot = i < lcIdx ? '✓' : (i === lcIdx ? '●' : String(i + 1));
-    return `<div class="lc-step ${cls}"><div class="lc-dot">${dot}</div><div class="lc-label">${s}</div></div>`;
+    else if (i === lcIdx) cls = isRejected ? 'current rejected' : 'current';
+    const dot = i < lcIdx ? '✓' : (i === lcIdx ? (isRejected ? '✕' : '●') : String(i + 1));
+    const label = i === lcIdx && isRejected ? 'Hylätty' : s;
+    const stepState = cls.startsWith('done') ? 'valmis' : (cls.startsWith('current') ? 'nykyinen vaihe' : 'tuleva');
+    return `<li class="lc-step ${cls}" aria-label="${escapeHTML(label)}: ${stepState}"><div class="lc-dot" aria-hidden="true">${dot}</div><div class="lc-label" aria-hidden="true">${escapeHTML(label)}</div></li>`;
   }).join('');
+  const actionButtons = [
+    can('edit') && `<button type="button" class="btn btn-primary" onclick="showToast('Muokkaus tulossa!')">✏️ Muokkaa</button>`,
+    can('changeStatus') && `<button type="button" class="btn btn-ghost" onclick="showToast('Tilamuutos tulossa!')">🔄 Vaihda tila</button>`,
+    can('comment') && `<button type="button" class="btn btn-ghost" onclick="showToast('Kommentointi tulossa!')">💬 Kommentoi</button>`,
+  ].filter(Boolean);
 
   panel.innerHTML = `
     <div class="detail-header">
@@ -2428,7 +2638,7 @@ function renderAppDetail(app) {
     <div class="detail-body">
       <div class="lifecycle-wrap">
         <div class="lifecycle-title">Elinkaari</div>
-        <div class="lifecycle-steps">${stepsHTML}</div>
+        <ol class="lifecycle-steps">${stepsHTML}</ol>
       </div>
       <div class="info-grid">
         <div class="info-item"><label>Paikkakunta</label><p>📍 ${escapeHTML(app.city)}</p></div>
@@ -2440,13 +2650,7 @@ function renderAppDetail(app) {
         ${app.email ? `<div style="display:flex;gap:6px;align-items:center;font-size:13px;margin-bottom:6px">✉️ ${escapeHTML(app.email)}</div>` : ''}
         ${app.website ? `<div style="display:flex;gap:6px;align-items:center;font-size:13px">🌐 ${escapeHTML(app.website)}</div>` : ''}
       </div>
-      ${isWorkRole(currentRole) ? `
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn btn-primary" onclick="showToast('Muokkaus tulossa!')">✏️ Muokkaa</button>
-          <button class="btn btn-ghost" onclick="showToast('Tilamuutos tulossa!')">🔄 Vaihda tila</button>
-          <button class="btn btn-ghost" onclick="showToast('Kommentointi tulossa!')">💬 Kommentoi</button>
-        </div>
-      ` : ''}
+      ${actionButtons.length ? `<div style="display:flex;gap:8px;flex-wrap:wrap">${actionButtons.join('')}</div>` : ''}
     </div>
   `;
 }
@@ -2458,26 +2662,26 @@ function renderCalendar() {
   const apps = getFilteredPublicApps();
   const grid = document.getElementById('calendarGrid');
   if (!apps.length) {
-    grid.innerHTML = '<div class="card" style="padding:20px;color:var(--clr-muted);font-size:14px">Ei kilpailuja valitulla suodatuksella.</div>';
+    grid.innerHTML = `<div class="card empty-state">${emptyFilterMessageHTML()}</div>`;
     return;
   }
   grid.innerHTML = apps.map(a => `
-    <div class="cal-card" onclick="showCompetitionDetails(${a.id})">
-      <div class="cal-card-banner" style="background:${tierColor(a.tier)}"></div>
+    <article class="cal-card" onclick="showCompetitionDetails(${a.id})">
+      <div class="cal-card-banner" style="background:${tierColor(a.tier).base}"></div>
       <div class="cal-card-body">
         <div class="cal-card-date">${formatDateLong(a.date)}</div>
-        <div class="cal-card-title">${a.name}</div>
+        <h2 class="cal-card-title">${escapeHTML(a.name)}</h2>
         <div class="cal-card-meta">
           ${tierBadgeHTML(a.tier)}
-          <span>📍 ${a.city}</span>
-          <span>⛳ ${a.course}</span>
+          <span>📍 ${escapeHTML(a.city)}</span>
+          <span>⛳ ${escapeHTML(a.course)}</span>
         </div>
       </div>
       <div class="cal-card-footer">
         ${badgeHTML(a.status)}
-        <button class="btn btn-ghost" style="padding:4px 10px;font-size:12px" onclick="event.stopPropagation();showCompetitionDetails(${a.id})">Lisätiedot →</button>
+        <button type="button" class="btn btn-ghost" style="padding:4px 10px;font-size:12px" onclick="event.stopPropagation();showCompetitionDetails(${a.id})" aria-label="Lisätiedot: ${escapeHTML(a.name)}">Lisätiedot →</button>
       </div>
-    </div>
+    </article>
   `).join('');
 }
 
@@ -2488,17 +2692,17 @@ function renderList() {
   const apps = getFilteredPublicApps();
   const tbody = document.getElementById('listTableBody');
   if (!apps.length) {
-    tbody.innerHTML = '<tr><td colspan="5" style="color:var(--clr-muted)">Ei kilpailuja valitulla suodatuksella.</td></tr>';
+    tbody.innerHTML = `<tr><td colspan="5" class="empty-state">${emptyFilterMessageHTML()}</td></tr>`;
     return;
   }
   tbody.innerHTML = apps.map(a => `
     <tr onclick="showCompetitionDetails(${a.id})" style="cursor:pointer">
       <td class="name">
-        <div>${a.name}</div>
-        <div style="font-size:11px;color:var(--clr-muted);margin-top:2px">⛳ ${a.course}</div>
+        <button type="button" class="link-btn" onclick="event.stopPropagation();showCompetitionDetails(${a.id})">${escapeHTML(a.name)}</button>
+        <div style="font-size:11px;color:var(--clr-muted);margin-top:2px">⛳ ${escapeHTML(a.course)}</div>
       </td>
       <td>📅 ${formatDate(a.date)}</td>
-      <td>📍 ${a.city}</td>
+      <td>📍 ${escapeHTML(a.city)}</td>
       <td>${tierBadgeHTML(a.tier)}</td>
       <td>${badgeHTML(a.status)}</td>
     </tr>
@@ -2567,9 +2771,9 @@ function renderMap() {
   requestAnimationFrame(() => competitionMap.invalidateSize());
 }
 
-function initCompetitionMap() {
-  if (competitionMap || typeof L === 'undefined') return;
-  competitionMap = L.map('leafletMap', {
+/** Luo Suomen kartan annettuun elementtiin. Yhteinen Kartta- ja Raportointi-näkymille. */
+function createFinlandMap(elementId) {
+  const map = L.map(elementId, {
     center: FINLAND_MAP_CENTER,
     zoom: FINLAND_MAP_ZOOM,
     minZoom: FINLAND_MAP_MIN_ZOOM,
@@ -2579,8 +2783,13 @@ function initCompetitionMap() {
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: FINLAND_MAP_MAX_ZOOM,
     attribution: '&copy; OpenStreetMap contributors',
-  }).addTo(competitionMap);
-  cityMarkerLayer = L.layerGroup().addTo(competitionMap);
+  }).addTo(map);
+  return { map, layer: L.layerGroup().addTo(map) };
+}
+
+function initCompetitionMap() {
+  if (competitionMap || typeof L === 'undefined') return;
+  ({ map: competitionMap, layer: cityMarkerLayer } = createFinlandMap('leafletMap'));
 }
 
 function groupAppsByCity(apps) {
@@ -2605,19 +2814,19 @@ function calculateMarkerRadius(cityCompetitionCount) {
 function buildCityPopupHTML(city, apps) {
   const countLabel = pluralizeKilpailu(apps.length);
   const items = apps.map(a => `
-    <div class="map-popup-item" onclick="showCompetitionDetails(${a.id})" style="cursor:pointer">
-      <div class="pname">${a.name}</div>
-      <div class="pdate">📅 ${formatDate(a.date)} &nbsp; ${tierBadgeHTML(a.tier)} &nbsp; ${badgeHTML(a.status)}</div>
-    </div>
+    <button type="button" class="map-popup-item" onclick="showCompetitionDetails(${a.id})">
+      <span class="pname">${escapeHTML(a.name)}</span>
+      <span class="pdate">📅 ${formatDate(a.date)} &nbsp; ${tierBadgeHTML(a.tier)} &nbsp; ${badgeHTML(a.status)}</span>
+    </button>
   `).join('');
   return `
-    <h4>📍 ${city}</h4>
+    <h4>📍 ${escapeHTML(city)}</h4>
     <div class="map-city-popup-count">${countLabel}</div>
     ${items}
   `;
 }
 
-function getCitiesWithoutCoordinates(apps = APPLICATIONS) {
+function getCitiesWithoutCoordinates(apps = DataStore.getAll()) {
   const missing = new Set();
   apps.forEach(app => {
     if (!CITY_COORDS[app.city]) missing.add(app.city);
@@ -2640,7 +2849,7 @@ function pluralizeKilpailu(n) {
 
 function badgeHTML(status) {
   const s = STATUSES[status] || { label: status, cls: 'badge-draft' };
-  return `<span class="badge ${s.cls}">${s.label}</span>`;
+  return `<span class="badge ${s.cls}">${escapeHTML(s.label)}</span>`;
 }
 
 function formatDate(iso) {
@@ -2680,7 +2889,7 @@ function syncWcOtherFieldState() {
 
 function prepareNewApplicationForm() {
   const signatureDateInput = document.getElementById('signatureDate');
-  const today = new Date().toISOString().split('T')[0];
+  const today = toLocalISODate(new Date());
   signatureDateInput.setAttribute('min', '2025-01-01');
   signatureDateInput.setAttribute('max', today);
   if (!signatureDateInput.value) signatureDateInput.value = today;
@@ -2699,7 +2908,103 @@ function saveApplicationDraft() {
   showToast('Luonnos tallennettu (mockup).');
 }
 
+function syncTierOtherFieldState() {
+  const otherInput = document.getElementById('eventTierOther');
+  if (!otherInput) return;
+  const otherSelected = document.querySelector('input[name="eventTier"][value="Other"]')?.checked;
+  otherInput.disabled = !otherSelected;
+  otherInput.required = Boolean(otherSelected);
+  if (!otherSelected) otherInput.value = '';
+  markRequiredLabels();
+}
+
+/** Lisää tähtimerkinnän pakollisten kenttien otsikoihin */
+function markRequiredLabels() {
+  const form = document.getElementById('applicationForm');
+  if (!form) return;
+  form.querySelectorAll('.field label[for]').forEach(label => {
+    const input = document.getElementById(label.htmlFor);
+    label.classList.toggle('is-required', Boolean(input?.required));
+  });
+  form.querySelectorAll('fieldset').forEach(fs => {
+    const legend = fs.querySelector('legend');
+    if (legend) legend.classList.toggle('is-required', Boolean(fs.querySelector('input[type="radio"][required]')));
+  });
+}
+
+function fieldLabelText(input) {
+  if (input.type === 'radio') {
+    return input.closest('fieldset')?.querySelector('legend')?.textContent.trim() || input.name;
+  }
+  if (input.type === 'checkbox') return input.closest('label')?.textContent.trim() || 'Vahvistus';
+  return document.querySelector(`label[for="${input.id}"]`)?.textContent.trim() || input.id;
+}
+
+function validationMessage(input) {
+  const v = input.validity;
+  if (v.valueMissing) return input.type === 'checkbox' ? 'vahvistus puuttuu' : 'pakollinen tieto puuttuu';
+  if (v.typeMismatch && input.type === 'email') return 'tarkista sähköpostiosoitteen muoto';
+  if (v.typeMismatch && input.type === 'url') return 'tarkista verkko-osoitteen muoto';
+  if (v.patternMismatch) return input.title || 'tarkista muoto';
+  if (v.rangeUnderflow || v.rangeOverflow) return 'arvo on sallitun alueen ulkopuolella';
+  if (v.customError) return input.validationMessage;
+  return 'tarkista arvo';
+}
+
+/** Validoi hakemuslomakkeen. Palauttaa listan virheistä. */
+function validateApplicationForm() {
+  const form = document.getElementById('applicationForm');
+  const start = document.getElementById('eventStart');
+  const end = document.getElementById('eventEnd');
+  end.setCustomValidity(start.value && end.value && end.value < start.value
+    ? 'päätöspäivä ei voi olla ennen aloituspäivää' : '');
+
+  const errors = [];
+  const seenRadioGroups = new Set();
+  form.querySelectorAll('input, textarea, select').forEach(input => {
+    input.removeAttribute('aria-invalid');
+    if (input.disabled || input.checkValidity()) return;
+    if (input.type === 'radio') {
+      if (seenRadioGroups.has(input.name)) return;
+      seenRadioGroups.add(input.name);
+      form.querySelectorAll(`input[name="${input.name}"]`).forEach(r => r.setAttribute('aria-invalid', 'true'));
+    } else {
+      input.setAttribute('aria-invalid', 'true');
+    }
+    errors.push({ input, text: `${fieldLabelText(input)}: ${validationMessage(input)}` });
+  });
+  return errors;
+}
+
+function focusFormField(input) {
+  const section = input.closest('details');
+  if (section) section.open = true;
+  input.focus();
+  input.scrollIntoView({ block: 'center' });
+}
+
+function renderFormErrorSummary(errors) {
+  const summary = document.getElementById('formErrorSummary');
+  if (!errors.length) {
+    summary.hidden = true;
+    summary.innerHTML = '';
+    return;
+  }
+  summary.innerHTML = `
+    <strong>Hakemusta ei voitu lähettää. Korjaa ${errors.length} kohta${errors.length === 1 ? '' : 'a'}:</strong>
+    <ul>${errors.map((e, i) => `<li><button type="button" class="link-btn" data-error-index="${i}">${escapeHTML(e.text)}</button></li>`).join('')}</ul>`;
+  summary.querySelectorAll('[data-error-index]').forEach(btn => {
+    btn.addEventListener('click', () => focusFormField(errors[Number(btn.dataset.errorIndex)].input));
+  });
+  summary.hidden = false;
+  summary.focus();
+  summary.scrollIntoView({ block: 'start' });
+}
+
 function submitApplicationMockup() {
+  const errors = validateApplicationForm();
+  renderFormErrorSummary(errors);
+  if (errors.length) return;
   closeNewApplicationPage();
   showToast('Hakemus lähetetty (mockup).');
 }
@@ -2708,7 +3013,7 @@ function submitApplicationMockup() {
    KILPAILUN LISÄTIEDOT MODAL
    =================================================== */
 function showCompetitionDetails(id) {
-  const app = APPLICATIONS.find(a => a.id === id);
+  const app = DataStore.getById(id);
   if (!app) return;
   document.getElementById('compDetailTitle').textContent = app.name;
   const body = document.getElementById('compDetailBody');
@@ -2746,12 +3051,12 @@ function showCompetitionDetails(id) {
       ${app.email ? `
       <div class="comp-detail-row">
         <span class="comp-detail-icon">✉️</span>
-        <div><strong>Sähköposti</strong>${escapeHTML(app.email)}</div>
+        <div><strong>Sähköposti</strong><a href="mailto:${escapeHTML(app.email)}">${escapeHTML(app.email)}</a></div>
       </div>` : ''}
       ${app.website ? `
       <div class="comp-detail-row">
         <span class="comp-detail-icon">🌐</span>
-        <div><strong>Verkkosivut</strong>${escapeHTML(app.website)}</div>
+        <div><strong>Verkkosivut</strong>${externalLinkHTML(app.website)}</div>
       </div>` : ''}
       ${app.maxPlayers ? `
       <div class="comp-detail-row">
@@ -2765,17 +3070,57 @@ function showCompetitionDetails(id) {
       </div>` : ''}
     </div>
   `;
-  const modal = document.getElementById('competitionDetailsModal');
+  openModal('competitionDetailsModal');
+}
+
+/** Näyttää verkko-osoitteen linkkinä vain, jos se on http(s)-osoite */
+function externalLinkHTML(value) {
+  const raw = String(value || '').trim();
+  const href = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  try {
+    const url = new URL(href);
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') throw new Error('protocol');
+    return `<a href="${escapeHTML(url.href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(raw)}</a>`;
+  } catch {
+    return escapeHTML(raw);
+  }
+}
+
+/* ===================================================
+   MODAALIT: avaus, sulku, kohdistuksen hallinta
+   =================================================== */
+const MODAL_IDS = ['competitionDetailsModal', 'raportointiCityModal'];
+const modalReturnFocus = {};
+const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function openModal(id) {
+  const modal = document.getElementById(id);
+  if (!modal.classList.contains('open')) {
+    modalReturnFocus[id] = document.activeElement;
+  }
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
   syncModalBodyLock();
+  modal.querySelector('.modal-close')?.focus();
 }
 
-function closeCompetitionDetailsModal() {
-  const modal = document.getElementById('competitionDetailsModal');
+function closeModal(id) {
+  const modal = document.getElementById(id);
+  if (!modal.classList.contains('open')) return;
   modal.classList.remove('open');
   modal.setAttribute('aria-hidden', 'true');
   syncModalBodyLock();
+  const target = modalReturnFocus[id];
+  delete modalReturnFocus[id];
+  if (target && document.contains(target)) target.focus();
+}
+
+function getOpenModal() {
+  return MODAL_IDS.map(id => document.getElementById(id)).find(m => m?.classList.contains('open')) || null;
+}
+
+function closeCompetitionDetailsModal() {
+  closeModal('competitionDetailsModal');
 }
 
 function dismissCompetitionDetailsModal(event) {
@@ -2783,16 +3128,11 @@ function dismissCompetitionDetailsModal(event) {
 }
 
 function syncModalBodyLock() {
-  const competitionModalOpen = document.getElementById('competitionDetailsModal')?.classList.contains('open');
-  const raportointiModalOpen = document.getElementById('raportointiCityModal')?.classList.contains('open');
-  document.body.style.overflow = competitionModalOpen || raportointiModalOpen ? 'hidden' : '';
+  document.body.style.overflow = getOpenModal() ? 'hidden' : '';
 }
 
 function closeRaportointiCityModal() {
-  const modal = document.getElementById('raportointiCityModal');
-  modal.classList.remove('open');
-  modal.setAttribute('aria-hidden', 'true');
-  syncModalBodyLock();
+  closeModal('raportointiCityModal');
 }
 
 function dismissRaportointiCityModal(event) {
@@ -2812,9 +3152,21 @@ function closeSidebar() {
 }
 
 document.addEventListener('keydown', e => {
+  const modal = getOpenModal();
+  if (!modal) return;
   if (e.key === 'Escape') {
-    closeCompetitionDetailsModal();
-    closeRaportointiCityModal();
+    closeModal(modal.id);
+    return;
+  }
+  if (e.key === 'Tab') {
+    // Pidä kohdistus modaalin sisällä
+    const focusables = [...modal.querySelectorAll(FOCUSABLE_SELECTOR)].filter(el => el.offsetParent !== null);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    else if (!modal.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
   }
 });
 
@@ -2827,19 +3179,44 @@ const FI_MONTHS = [
   'syyskuu',  'lokakuu',  'marraskuu', 'joulukuu',
 ];
 
+/** Raporttien data roolin oikeuksien mukaan */
 function getRaportointiApps() {
-  return isWorkRole(currentRole) ? APPLICATIONS : publicApps();
+  return DataStore.getByStatuses(permissions().reportStatuses);
+}
+
+/** Näyttää vain ne raportit, jotka roolilla on oikeus ajaa */
+function applyReportPermissions() {
+  const show = (id, visible) => { const el = document.getElementById(id); if (el) el.hidden = !visible; };
+  const canVuosi = canRunReport('vuosi');
+  const canKuukausi = canRunReport('kuukausi');
+  const canKartta = canRunReport('kartta');
+  show('rapSubVuosi', canVuosi);
+  show('rapSubKuukausi', canKuukausi);
+  show('rapTabLista', canVuosi || canKuukausi);
+  show('rapTabKartta', canKartta);
+  if (raportointiSubTab === 'vuosi' && !canVuosi && canKuukausi) raportointiSubTab = 'kuukausi';
+  if (raportointiSubTab === 'kuukausi' && !canKuukausi && canVuosi) raportointiSubTab = 'vuosi';
+  if (raportointiTab === 'kartta' && !canKartta) raportointiTab = 'lista';
+  if (raportointiTab === 'lista' && !canVuosi && !canKuukausi && canKartta) raportointiTab = 'kartta';
 }
 
 function renderRaportointi() {
-  renderRaportointiLista();
+  applyReportPermissions();
   populateRaportointiYearSelect();
+  switchRaportointiSubTab(raportointiSubTab);
+  switchRaportointiTab(raportointiTab);
+}
+
+function setToggleState(id, active) {
+  const el = document.getElementById(id);
+  el.classList.toggle('active', active);
+  el.setAttribute('aria-pressed', String(active));
 }
 
 function switchRaportointiTab(tab) {
   raportointiTab = tab;
-  document.getElementById('rapTabLista').classList.toggle('active', tab === 'lista');
-  document.getElementById('rapTabKartta').classList.toggle('active', tab === 'kartta');
+  setToggleState('rapTabLista', tab === 'lista');
+  setToggleState('rapTabKartta', tab === 'kartta');
   document.getElementById('rapPanelLista').style.display = tab === 'lista' ? '' : 'none';
   document.getElementById('rapPanelKartta').style.display = tab === 'kartta' ? '' : 'none';
   if (tab === 'kartta') renderRaportointiKartta();
@@ -2847,8 +3224,8 @@ function switchRaportointiTab(tab) {
 
 function switchRaportointiSubTab(subTab) {
   raportointiSubTab = subTab;
-  document.getElementById('rapSubVuosi').classList.toggle('active', subTab === 'vuosi');
-  document.getElementById('rapSubKuukausi').classList.toggle('active', subTab === 'kuukausi');
+  setToggleState('rapSubVuosi', subTab === 'vuosi');
+  setToggleState('rapSubKuukausi', subTab === 'kuukausi');
   document.getElementById('rapSubPanelVuosi').style.display = subTab === 'vuosi' ? '' : 'none';
   document.getElementById('rapSubPanelKuukausi').style.display = subTab === 'kuukausi' ? '' : 'none';
   renderRaportointiLista();
@@ -2900,10 +3277,7 @@ function openRaportointiCityModal(type, key) {
     </div>
     ${renderRaportointiCityList(data.cityEntries)}
   `;
-  const modal = document.getElementById('raportointiCityModal');
-  modal.classList.add('open');
-  modal.setAttribute('aria-hidden', 'false');
-  syncModalBodyLock();
+  openModal('raportointiCityModal');
 }
 
 function toggleRaportointiYear(year) {
@@ -3162,18 +3536,7 @@ async function renderRaportointiKartta() {
 
 function initRaportointiMap() {
   if (raportointiCompMap || typeof L === 'undefined') return;
-  raportointiCompMap = L.map('raportointiMap', {
-    center: FINLAND_MAP_CENTER,
-    zoom: FINLAND_MAP_ZOOM,
-    minZoom: FINLAND_MAP_MIN_ZOOM,
-    maxZoom: FINLAND_MAP_MAX_ZOOM,
-    zoomControl: true,
-  });
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: FINLAND_MAP_MAX_ZOOM,
-    attribution: '&copy; OpenStreetMap contributors',
-  }).addTo(raportointiCompMap);
-  raportointiMarkerLayer = L.layerGroup().addTo(raportointiCompMap);
+  ({ map: raportointiCompMap, layer: raportointiMarkerLayer } = createFinlandMap('raportointiMap'));
 }
 
 /* ===================================================
@@ -3224,12 +3587,15 @@ function initRaportointiMap() {
       if (Number.isFinite(appId)) selectApp(appId);
     });
   }
+  document.querySelectorAll('input[name="eventTier"]').forEach((radio) => {
+    radio.addEventListener('change', syncTierOtherFieldState);
+  });
+  markRequiredLabels();
   syncWcOtherFieldState();
-  filteredApps = [...APPLICATIONS];
+  syncTierOtherFieldState();
   updateMonthFilterLabels();
   warnMissingCityCoordinates(getCitiesWithoutCoordinates());
-  renderAppList();
-  applyRole('admin');   // sets default view + renders sidebar
+  applyRole(document.getElementById('roleSelect').value || 'admin');   // sets default view + renders sidebar
 })();
 </script>
 </body>

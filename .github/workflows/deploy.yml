@@ -19,12 +19,22 @@ jobs:
         with:
           ssh-private-key: ${{ secrets.SSH_KEY }}
 
+      # Suositus: tallenna palvelimen julkinen host key secretiksi SSH_KNOWN_HOSTS
+      # (esim. omalta koneelta: ssh-keyscan -H palvelin.fi). Silloin yhteys
+      # hyväksytään vain oikeaan palvelimeen. Ilman secretiä käytetään
+      # vanhaa tapaa (ssh-keyscan julkaisun aikana) ja tulostetaan varoitus.
       - name: Add server to known_hosts
         run: |
           mkdir -p ~/.ssh
-          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
+          if [ -n "$SSH_KNOWN_HOSTS" ]; then
+            printf '%s\n' "$SSH_KNOWN_HOSTS" >> ~/.ssh/known_hosts
+          else
+            echo "::warning::SSH_KNOWN_HOSTS-secret puuttuu, host key haetaan ssh-keyscanilla (ei varmenneta)."
+            ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
+          fi
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
 
       - name: Inject latest update timestamp
         run: |
@@ -41,6 +51,7 @@ jobs:
           rsync -avz --delete \
             --exclude ".git/" \
             --exclude ".github/" \
+            --exclude "README.md" \
             ./ "$SSH_USER@$SSH_HOST:$DEPLOY_PATH"
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
