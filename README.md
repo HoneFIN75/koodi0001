@@ -4,7 +4,6 @@ Selainkäyttöinen käyttöliittymäprototyyppi **Suomen Frisbeegolfliiton** kil
 Ei backend-riippuvuuksia, ei tietokantaa, ei autentikointia – pelkkä frontend mock-datalla.
 
 **Ulkoiset riippuvuudet (CDN):** Leaflet 1.9.4 (kartta) + OpenStreetMap-taustakartta.
-Test
 ---
 
 ## 🚀 Käynnistys
@@ -73,7 +72,10 @@ Täysikokoinen hakemussivunäkymä, jossa 11 accordion-osioita:
 10. Kilpailun maksut ja palkinnot
 11. Faciliteetit
 
-> Huom: Lomake on mockup – tietoja ei tallenneta. "Tallenna luonnos" ja "Lähetä hakemus" näyttävät vain toast-ilmoituksen.
+> Huom: Lomake on mockup – tietoja ei tallenneta. "Tallenna luonnos" näyttää vain toast-ilmoituksen.
+> "Lähetä hakemus" tarkistaa pakolliset kentät (merkitty tähdellä), sähköpostien ja PDGA-numeroiden
+> muodon sekä sen, ettei päätöspäivä ole ennen aloituspäivää. Virheet kootaan lomakkeen alkuun
+> linkkeinä, jotka avaavat oikean osion ja vievät kenttään.
 
 ### Kalenteri
 Hyväksytyt ja julkiset kilpailut korttinäkymänä. Korttia klikkaamalla avautuu kilpailun lisätietomodaali.
@@ -101,19 +103,49 @@ Puuttuvat paikkakunnat tulostetaan varoituksena selaimen konsoliin.
 
 ---
 
-## 👥 Roolit
+## 👥 Roolit ja oikeudet
 
-| Rooli            | Oletusnäkymä | Hakemukset | Kalenteri | Lista | Kartta |
-|------------------|-------------|------------|-----------|-------|--------|
-| Admin            | Etusivu     | ✅          | ✅         | ✅    | ✅      |
-| Liitto           | Etusivu     | ✅          | ✅         | ✅    | ✅      |
-| Kilpailunjohtaja | Etusivu     | ✅          | ✅         | ✅    | ✅      |
-| Kilpailija       | Etusivu     | ❌          | ✅         | ✅    | ✅      |
-| Yleisö           | Etusivu     | ❌          | ✅         | ✅    | ✅      |
+| Rooli            | Oletusnäkymä | Hakemukset | Kalenteri / Lista / Kartta | Raportointi |
+|------------------|-------------|------------|----------------------------|-------------|
+| Admin            | Etusivu     | ✅ kaikki tilat | Hyväksytyt + julkaistut | ✅ kaikki tilat |
+| Liitto           | Etusivu     | ✅ kaikki tilat | Hyväksytyt + julkaistut | ✅ kaikki tilat |
+| Kilpailunjohtaja | Etusivu     | ✅ kaikki tilat | Hyväksytyt + julkaistut | ✅ kaikki tilat |
+| Kilpailija       | Etusivu     | ❌          | Julkaistut                 | ✅ julkaistut |
+| Yleisö           | Etusivu     | ❌          | Julkaistut                 | ✅ julkaistut |
 
-Roolia vaihdetaan yläpalkin pudotusvalikosta – käyttäjähallintaa ei ole.  
-Työroolit (Admin, Liitto, Kilpailunjohtaja) näkevät kaikki hakemukset tiloista riippumatta.  
-Julkiset roolit (Kilpailija, Yleisö) näkevät vain **Julkaistu**-tilaiset kilpailut.
+Roolia vaihdetaan yläpalkin pudotusvalikosta – käyttäjähallintaa ei ole.
+
+Kaikki roolikohtaiset säännöt ovat yhdessä paikassa, `ROLE_PERMISSIONS`-objektissa (`index.html`):
+näkymät (`views`), Hakemukset-näkymän tilat (`kanbanStatuses`), julkisten näkymien tilat
+(`publicStatuses`), raporttien tilat (`reportStatuses`) ja toiminnot (`actions`: create, edit,
+changeStatus, comment). Valikko, suodatus ja painikkeet luetaan tästä määrittelystä, ja
+`navigate()` estää siirtymisen näkymään, johon roolilla ei ole oikeutta.
+
+Raportit on lueteltu `REPORTS`-taulukossa. Jokaisella raportilla on lista rooleista, jotka saavat ajaa
+sen. Tällä hetkellä kaikki raportit ovat kaikkien roolien käytössä; raporttikohtaiset näkyvyydet
+tarkennetaan myöhemmin.
+
+> Selaimessa tehtävä roolien piilotus on vain demo. Tuotannossa oikeudet tarkistetaan palvelimella,
+> ja `ROLE_PERMISSIONS`-rakenne toimii pohjana tietokannan rooli- ja oikeustauluille.
+
+---
+
+## 📅 Demodata
+
+Mock-data on CSV-merkkijonona (`COMPETITIONS_CSV_RAW`). Sen päivämäärät ovat yhden kauden malli
+(vuosi 2026). Sovellus rakentaa niistä kaksi kautta suhteessa kuluvaan päivään: kuluvan ja seuraavan
+vuoden. Näin demo pysyy ajan tasalla ilman käsin tehtäviä päivityksiä.
+
+- Menneet kilpailut ovat tilassa **Julkaistu**.
+- Tulevat kilpailut jaetaan deterministisesti kaikkiin tiloihin (luonnos, lähetetty, käsittelyssä,
+  hyväksytty, hylätty 10 % kukin, julkaistu 50 %).
+- Jos valitulla kuukaudella ei ole kilpailuja, näkymä tarjoaa siirtymää seuraavaan kuukauteen, jossa on.
+
+## 🗄️ Datakerros
+
+Näkymät lukevat datan vain `DataStore`-olion kautta (`getAll`, `getById`, `getByStatuses`).
+Kun prototyyppi siirtyy tietokannan päälle, nämä funktiot korvataan API-kutsuilla eikä näkymiin
+tarvitse koskea.
 
 ---
 
@@ -136,8 +168,17 @@ Julkiset roolit (Kilpailija, Yleisö) näkevät vain **Julkaistu**-tilaiset kilp
 | Lähetetty    | Sininen       | Odottaa käsittelyä             |
 | Käsittelyssä | Keltainen     | Liitto/Admin käsittelee       |
 | Hyväksytty   | Vihreä        | Vahvistettu, ei vielä julkinen |
-| Julkaistu    | Tumman vihreä | Julkinen, näkyy kaikille      |
+| Julkaistu    | Turkoosi      | Julkinen, näkyy kaikille      |
 | Hylätty      | Punainen      | Ei hyväksytty                  |
+
+---
+
+## 🚀 Julkaisu
+
+GitHub Actions (`.github/workflows/deploy.yml`) vie `main`-haaran palvelimelle rsyncillä.
+Tarvittavat secretit: `SSH_KEY`, `SSH_HOST`, `SSH_USER`, `DEPLOY_PATH` ja suositeltavasti
+`SSH_KNOWN_HOSTS` (palvelimen julkinen host key, esim. `ssh-keyscan -H palvelin.fi`).
+Ilman `SSH_KNOWN_HOSTS`-secretiä host key haetaan julkaisun aikana, eikä palvelimen aitoutta varmenneta.
 
 ---
 
